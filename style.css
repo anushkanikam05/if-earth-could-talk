@@ -1,0 +1,111 @@
+:root {
+    --healthy-color: #2ecc71;
+    --unhealthy-color: #e74c3c;
+    --polluted-color: #7f8c8d;
+    --text-white: #ffffff;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000;
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+#app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle, #1a2a6c, #b21f1f, #fdbb2d);
+    transition: filter 2s ease;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    margin-top: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Earth Visuals */
+#earth-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 50px auto;
+}
+
+#earth-model {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: all 1s ease;
+    animation: rotate 20s linear infinite;
+    z-index: 1;
+}
+
+#earth-glow {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(46, 204, 113, 0.5);
+    transition: box-shadow 1s ease;
+}
+
+/* States */
+.shaking { animation: shake 0.5s infinite; }
+.dim { filter: grayscale(0.8) brightness(0.6); }
+
+/* Animations */
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    50% { transform: translate(-1px, 2px) rotate(1deg); }
+    100% { transform: translate(1px, 1px) rotate(0deg); }
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 50px;
+    background: var(--healthy-color);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:active { transform: scale(0.95); }
+
+.hidden { display: none; }
+
+.input-group { margin-bottom: 20px; }
+select, input[type="range"] { width: 100%; margin-top: 10px; }
+.range-labels { display: flex; justify-content: space-between; font-size: 0.8rem; }

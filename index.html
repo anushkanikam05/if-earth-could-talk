@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If Earth Could Talk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Background Overlay for Dynamic Color Changes -->
+        <div id="bg-overlay"></div>
+        <div id="particles"></div>
+
+        <header>
+            <h1 class="typing-title">If Earth Could Talk...</h1>
+            <p>What would it say to you?</p>
+        </header>
+
+        <main>
+            <!-- Earth Visual Section -->
+            <section id="earth-section">
+                <div id="earth-container">
+                    <img src="earth.png" id="earth-model" alt="The Earth">
+                    <div id="earth-glow"></div>
+                </div>
+                <div id="earth-speech" class="hidden">
+                    <p id="dialogue-text"></p>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section id="input-panel" class="glass-card">
+                <h3>Your Lifestyle Habits</h3>
+                
+                <div class="input-group">
+                    <label>Transport Type</label>
+                    <select id="transport">
+                        <option value="10">Walking / Biking</option>
+                        <option value="7">Public Transport</option>
+                        <option value="3">Electric Car</option>
+                        <option value="0">Gasoline Car</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Dietary Choices</label>
+                    <select id="diet">
+                        <option value="10">Plant-based (Vegan)</option>
+                        <option value="7">Vegetarian</option>
+                        <option value="4">Mixed Diet</option>
+                        <option value="0">Meat-Heavy</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Energy Usage (Daily)</label>
+                    <input type="range" id="energy" min="0" max="10" value="5">
+                    <div class="range-labels"><span>Low</span><span>High</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Plastic Waste</label>
+                    <input type="range" id="plastic" min="0" max="10" value="5">
+                    <div class="range-labels"><span>Minimal</span><span>Heavy</span></div>
+                </div>
+
+                <button id="speak-btn">HEAR EARTH SPEAK</button>
+            </section>
+
+            <!-- Prediction Section -->
+            <section id="prediction-section" class="glass-card hidden">
+                <h3>Your Future: Year 2050</h3>
+                <p id="prediction-text"></p>
+                <button onclick="location.reload()">TRY AGAIN</button>
+            </section>
+        </main>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="bgmusic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
